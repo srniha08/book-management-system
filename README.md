@@ -43,8 +43,6 @@ book-management-system/
 │
 ├── assets/
 │   ├── css/
-│   ├── js/
-│   └── images/
 │
 ├── config/
 │   └── database.php
