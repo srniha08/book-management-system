@@ -31,12 +31,30 @@ if (isset($_GET['error']) && $_GET['error'] === '1') {
                             <p class="subtitle mb-0">Create a new entry in your library catalog.</p>
                         </div>
 
+                        <div class="mb-3">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="history.back(); return false;">← Back</button>
+                        </div>
+
                         <?php if ($successMessage): ?>
                             <div class="alert alert-success shadow-sm border-0 mt-4"><?php echo htmlspecialchars($successMessage); ?></div>
                         <?php endif; ?>
                         <?php if ($errorMessage): ?>
                             <div class="alert alert-danger shadow-sm border-0 mt-4"><?php echo htmlspecialchars($errorMessage); ?></div>
                         <?php endif; ?>
+
+                        <?php
+                        // Load categories to populate dropdown
+                        $categories = [];
+                        $catStmt = $conn->prepare('SELECT id, category_name FROM categories ORDER BY category_name');
+                        if ($catStmt) {
+                            $catStmt->execute();
+                            $catRes = $catStmt->get_result();
+                            while ($r = $catRes->fetch_assoc()) {
+                                $categories[] = $r;
+                            }
+                            $catStmt->close();
+                        }
+                        ?>
 
                         <form action="save_book.php" method="post" class="needs-validation" novalidate>
                             <div class="mb-3">
@@ -53,8 +71,20 @@ if (isset($_GET['error']) && $_GET['error'] === '1') {
 
                             <div class="mb-3">
                                 <label for="category" class="form-label">Category</label>
-                                <input type="text" class="form-control" id="category" name="category" required>
-                                <div class="invalid-feedback">Please enter a category.</div>
+                                <?php if (!empty($categories)): ?>
+                                    <select name="category" id="category" class="form-select" required>
+                                        <option value="">Select category</option>
+                                        <?php foreach ($categories as $c): ?>
+                                            <option value="<?php echo htmlspecialchars($c['category_name']); ?>"><?php echo htmlspecialchars($c['category_name']); ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                <?php else: ?>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control" id="category" name="category" placeholder="No categories yet - enter to create" required>
+                                        <a href="categories.php" class="btn btn-outline-secondary">Manage</a>
+                                    </div>
+                                <?php endif; ?>
+                                <div class="invalid-feedback">Please select or enter a category.</div>
                             </div>
 
                             <div class="mb-3">

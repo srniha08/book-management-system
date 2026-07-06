@@ -13,7 +13,7 @@ if ($bookCount) {
     $bookTotal = $bookCount->fetch_assoc()['total'];
 }
 
-$categoryCount = $conn->query('SELECT COUNT(DISTINCT category) AS total FROM books');
+$categoryCount = $conn->query('SELECT COUNT(*) AS total FROM categories');
 if ($categoryCount) {
     $categoryTotal = $categoryCount->fetch_assoc()['total'];
 }

@@ -10,6 +10,8 @@ $errors = [];
 $successMessage = '';
 $categories = [];
 
+// Load all categories from the categories table; categories are managed separately
+// via categories.php so the dropdown reflects what the admin created.
 $categoryStmt = $conn->prepare('SELECT id, category_name FROM categories ORDER BY category_name');
 if ($categoryStmt) {
     $categoryStmt->execute();
@@ -179,6 +181,10 @@ if (isset($_GET['success']) && $_GET['success'] === '1') {
                         <div class="text-center mb-4">
                             <h2 class="page-title mb-1">Edit Book</h2>
                             <p class="subtitle mb-0">Update book details quickly and easily.</p>
+                        </div>
+
+                        <div class="mb-3">
+                            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="history.back(); return false;">← Back</button>
                         </div>
 
                         <?php if ($successMessage): ?>
