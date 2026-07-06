@@ -1,3 +1,3 @@
 <?php
-echo "Book Management System";
+include 'dashboard.php';
 ?>
